@@ -1,0 +1,405 @@
+{"t": 0.0, "text": "Ce fichier teste `par"}
+{"t": 0.0246, "text": "se_event("}
+{"t": 0.105, "text": "ligne, état)`, q"}
+{"t": 0.1473, "text": "ui lit une"}
+{"t": 0.1864, "text": " à une les"}
+{"t": 0.2307, "text": " lignes JSON émises"}
+{"t": 0.2664, "text": " par `claude -p` en"}
+{"t": 0.3071, "text": " m"}
+{"t": 0.3459, "text": "ode `stream-json`."}
+{"t": 0.3897, "text": " La"}
+{"t": 0.4245, "text": " fonction renvoie le"}
+{"t": 0.4649, "text": " texte à afficher, le"}
+{"t": 0.5079, "text": " cas échéant, et met"}
+{"t": 0.5477, "text": " à jour un `Stream"}
+{"t": 0.5854, "text": "State`."}
+{"t": 0.6251, "text": " `poc.py` n'"}
+{"t": 0.6668, "text": "est pas f"}
+{"t": 0.711, "text": "ourni : son comportement est"}
+{"t": 0.7498, "text": " donc déduit des tests"}
+{"t": 0.7861, "text": ".\n\n## Explication\n\n**"}
+{"t": 0.8266, "text": "Pré"}
+{"t": 0.8669, "text": "paration**\n- `from"}
+{"t": 0.9064, "text": " poc import StreamState,"}
+{"t": 0.952, "text": " parse_event` importe le"}
+{"t": 0.9911, "text": " code testé.\n- `S"}
+{"t": 1.0277, "text": "ID` est un identifiant"}
+{"t": 1.0684, "text": " de session fixe.\n-"}
+{"t": 1.1094, "text": " `ev(**kw)"}
+{"t": 1.1478, "text": "` fabrique une"}
+{"t": 1.1863, "text": " ligne JSON conten"}
+{"t": 1.228, "text": "ant "}
+{"t": 1.2706, "text": "ce `session_id` et les"}
+{"t": 1.3084, "text": " champs passés en argument."}
+{"t": 1.3482, "text": " Une"}
+{"t": 1.3945, "text": " clé `"}
+{"t": 1.43, "text": "session_id` d"}
+{"t": 1.4691, "text": "ans `kw` remplace"}
+{"t": 1.508, "text": " la valeur par défaut"}
+{"t": 1.5521, "text": ".\n\n**`test_text_"}
+{"t": 1.5914, "text": "deltas_and_session`"}
+{"t": 1.6294, "text": "** simule une réponse compl"}
+{"t": 1.6705, "text": "ète :"}
+{"t": 1.7106, "text": "\n\n| Événement | R"}
+{"t": 1.7482, "text": "ôle | S"}
+{"t": 1.7946, "text": "ortie attendue |\n|"}
+{"t": 1.8281, "text": "---|---|---|\n|"}
+{"t": 1.8714, "text": " `system`"}
+{"t": 1.9093, "text": " / `init` | début de session"}
+{"t": 1.9484, "text": " | r"}
+{"t": 1.9884, "text": "ien |"}
+{"t": 2.0294, "text": "\n| `content_block_start"}
+{"t": 2.0666, "text": "` ("}
+{"t": 2.1059, "text": "tex"}
+{"t": 2.1469, "text": "te v"}
+{"t": 2.1865, "text": "ide) | ouverture d"}
+{"t": 2.2331, "text": "'un bloc | rien"}
+{"t": 2.2971, "text": " de vis"}
+{"t": 2.3171, "text": "ible |\n| deux `text"}
+{"t": 2.3527, "text": "_delta` | fragments"}
+{"t": 2.3896, "text": " en"}
+{"t": 2.4274, "text": " streaming | `\"B."}
+{"t": 2.4669, "text": " \"`, `\"Rése"}
+{"t": 2.5074, "text": "au\"` |\n| `ass"}
+{"t": 2.5478, "text": "istant` | message complet |"}
+{"t": 2.5919, "text": " rien, pour é"}
+{"t": 2.6267, "text": "viter un doublon |"}
+{"t": 2.6713, "text": "\n| `result` | bilan"}
+{"t": 2.7066, "text": " final"}
+{"t": 2.7475, "text": " | rien,"}
+{"t": 2.7886, "text": " m"}
+{"t": 2.8279, "text": "ais stocké dans `"}
+{"t": 2.8669, "text": "s.result` |\n\nL"}
+{"t": 2.908, "text": "'expression `"}
+{"t": 2.9529, "text": "(parse_event(l,"}
+{"t": 2.99, "text": " s) for l in lines)"}
+{"t": 3.0266, "text": "` tra"}
+{"t": 3.0787, "text": "ite les lignes dans l"}
+{"t": 3.1076, "text": "'ordre avec le même"}
+{"t": 3.1479, "text": " état. Le filtre `"}
+{"t": 3.1864, "text": "if f` écarte `"}
+{"t": 3.2269, "text": "None`, mais aussi"}
+{"t": 3.2714, "text": " `\"\"`"}
+{"t": 3.3082, "text": " : le test ne distingue"}
+{"t": 3.3467, "text": " donc pas ces deux"}
+{"t": 3.3898, "text": " retours.\n\n**Aut"}
+{"t": 3.4299, "text": "res tests**\n- `"}
+{"t": 3.4723, "text": "test_tool_use_coun"}
+{"t": 3.5094, "text": "ted` : l'ouver"}
+{"t": 3.5534, "text": "ture d'un bloc `"}
+{"t": 3.5889, "text": "tool_use` por"}
+{"t": 3.6272, "text": "te le compteur à 1"}
+{"t": 3.668, "text": "."}
+{"t": 3.7083, "text": " Il ne vérifie"}
+{"t": 3.751, "text": " ni le cumul "}
+{"t": 3.791, "text": "ni la valeur renvo"}
+{"t": 3.828, "text": "yée.\n- `test_"}
+{"t": 3.8677, "text": "rate_limit` : `"}
+{"t": 3.9118, "text": "allowed` laisse `"}
+{"t": 3.9536, "text": "rate_limited` à `"}
+{"t": 3.9889, "text": "None`, tandis que `"}
+{"t": 4.0312, "text": "rejected` y enregist"}
+{"t": 4.0705, "text": "re le statut.\n- `"}
+{"t": 4.1116, "text": "test_garbage_ign"}
+{"t": 4.1489, "text": "ored` : une ligne v"}
+{"t": 4.1941, "text": "ide ou non"}
+{"t": 4.2281, "text": " JSON renvoie `"}
+{"t": 4.2699, "text": "None` sans ex"}
+{"t": 4.308, "text": "ception. Il ne vér"}
+{"t": 4.3494, "text": "ifie pas que l'état"}
+{"t": 4.3928, "text": " reste intact.\n\n##"}
+{"t": 4.4308, "text": " Tests manquants\n\nÀ plac"}
+{"t": 4.4685, "text": "er dans `"}
+{"t": 4.514, "text": "test_po"}
+{"t": 4.5538, "text": "c_extra.py`."}
+{"t": 4.5909, "text": " Certaines att"}
+{"t": 4.6383, "text": "entes sont des **cho"}
+{"t": 4.6722, "text": "ix de comportement que je su"}
+{"t": 4.7108, "text": "ppose**."}
+{"t": 4.7512, "text": " Un échec peut donc"}
+{"t": 4.7922, "text": " révéler un bug "}
+{"t": 4.8285, "text": "ou une"}
+{"t": 4.8776, "text": " attente différente de"}
+{"t": 4.9089, "text": " votre conception.\n\n```python"}
+{"t": 4.95, "text": "\n\"\"\"Tests compl"}
+{"t": 4.9904, "text": "émentaires du parseur"}
+{"t": 5.0284, "text": " stream-json.\"\"\"\nimport"}
+{"t": 5.0727, "text": " json\nimport unittest\n\nfrom"}
+{"t": 5.109, "text": " poc import StreamState,"}
+{"t": 5.1479, "text": " parse_event\n\nSID ="}
+{"t": 5.1917, "text": " \"8acae"}
+{"t": 5.2281, "text": "748-3b70-4600"}
+{"t": 5.2711, "text": "-ac10-5eb"}
+{"t": 5.3116, "text": "7a6c09931\""}
+{"t": 5.351, "text": "\n\n\ndef ev(**kw):"}
+{"t": 5.3901, "text": "\n    return json.dumps"}
+{"t": 5.4347, "text": "({\"session_id\": SID"}
+{"t": 5.4707, "text": ", **kw})\n\n\ndef st"}
+{"t": 5.509, "text": "ream(event"}
+{"t": 5.5521, "text": "):\n    return ev(type"}
+{"t": 5.5885, "text": "=\"stream_event\", event="}
+{"t": 5.6287, "text": "event)\n\n\ndef delta(pay"}
+{"t": 5.67, "text": "load):\n    return stream({"}
+{"t": 5.7198, "text": "\"type\": \"content_block_"}
+{"t": 5.7504, "text": "delta\", \"index\": 0"}
+{"t": 5.7911, "text": ", \"delta\": payload})"}
+{"t": 5.8331, "text": "\n\n\ndef tool_start(index"}
+{"t": 5.871, "text": ", name):\n    return stream"}
+{"t": 5.909, "text": "({\"type\": \"content_block"}
+{"t": 5.9531, "text": "_start\", \"index\": index,"}
+{"t": 5.9888, "text": "\n                   \"content_block\":"}
+{"t": 6.0319, "text": " {\"type\": \"tool_"}
+{"t": 6.0702, "text": "use\", \"name\": name}})"}
+{"t": 6.1098, "text": "\n\n\nclass ParseEventEx"}
+{"t": 6.1489, "text": "traTest(unittest"}
+{"t": 6.1884, "text": ".TestCase):\n    "}
+{"t": 6.2294, "text": "def assert_untouched("}
+{"t": 6.2688, "text": "self, s):\n        self."}
+{"t": 6.3114, "text": "assertIsNone(s"}
+{"t": 6.352, "text": ".session_id)\n        self"}
+{"t": 6.3939, "text": ".assertIsNone("}
+{"t": 6.4305, "text": "s.result)\n        self."}
+{"t": 6.4721, "text": "assertIsNone(s"}
+{"t": 6.5142, "text": ".rate_limited)"}
+{"t": 6.5507, "text": "\n        self.assertEqual"}
+{"t": 6.5912, "text": "(s.tool_uses"}
+{"t": 6.6319, "text": ", 0)\n\n    def test"}
+{"t": 6.6703, "text": "_initial_state(self):"}
+{"t": 6.7108, "text": "\n        self.assert_unt"}
+{"t": 6.7519, "text": "ouched(StreamState())"}
+{"t": 6.7912, "text": "\n\n    def test_gar"}
+{"t": 6.8311, "text": "bage_leaves_state"}
+{"t": 6.8701, "text": "_untouched(self):"}
+{"t": 6.9169, "text": "\n        for line in (\"\", \""}
+{"t": 6.9585, "text": "   \\n\", \"not json\","}
+{"t": 6.9902, "text": " '{\"type\": \"result"}
+{"t": 7.0299, "text": "\"'):\n            with self."}
+{"t": 7.0698, "text": "subTest(line=line):"}
+{"t": 7.1096, "text": "\n                s = StreamState"}
+{"t": 7.1507, "text": "()\n                self.assertI"}
+{"t": 7.1927, "text": "sNone(parse_event"}
+{"t": 7.2301, "text": "(line, s))\n                self"}
+{"t": 7.2683, "text": ".assert_untouched("}
+{"t": 7.3113, "text": "s)\n\n    # Hyp"}
+{"t": 7.3514, "text": "othèse : un JSON"}
+{"t": 7.3897, "text": " valide qui n'est p"}
+{"t": 7.4318, "text": "as un objet est igno"}
+{"t": 7.4716, "text": "ré"}
+{"t": 7.5098, "text": "\n    def test_non"}
+{"t": 7.5526, "text": "_object_json_ignored"}
+{"t": 7.5891, "text": "(self):\n        for line in"}
+{"t": 7.6303, "text": " (\"null\", \"42\", '"}
+{"t": 7.6736, "text": "\"texte\"', \"[]"}
+{"t": 7.7119, "text": "\", '"}
+{"t": 7.7516, "text": "[{\"type\": \"result\""}
+{"t": 7.7913, "text": "}]'):\n            with self"}
+{"t": 7.8319, "text": ".subTest(line=line"}
+{"t": 7.8739, "text": "):\n                s = Stream"}
+{"t": 7.9098, "text": "State()\n                self.assert"}
+{"t": 7.9537, "text": "IsNone(parse_"}
+{"t": 7.9917, "text": "event(line, s))\n                "}
+{"t": 8.0306, "text": "self.assert_untouched"}
+{"t": 8.0727, "text": "(s)\n\n    def test_"}
+{"t": 8.1097, "text": "unknown_event_ign"}
+{"t": 8.1534, "text": "ored(self):\n        s ="}
+{"t": 8.1899, "text": " StreamState()\n        self"}
+{"t": 8.2296, "text": ".assertIsNone("}
+{"t": 8.2702, "text": "parse_event(ev("}
+{"t": 8.3129, "text": "type=\"futur_type\"),"}
+{"t": 8.3499, "text": " s))\n        self.assert"}
+{"t": 8.3891, "text": "IsNone(s.result"}
+{"t": 8.4299, "text": ")\n        self.assertE"}
+{"t": 8.4698, "text": "qual(s.tool_"}
+{"t": 8.515, "text": "uses, 0)\n\n    "}
+{"t": 8.5514, "text": "def test_trailing_new"}
+{"t": 8.5915, "text": "line_accepted(self):"}
+{"t": 8.6298, "text": "\n        s = StreamState"}
+{"t": 8.67, "text": "()\n        line = delta({"}
+{"t": 8.7141, "text": "\"type\": \"text_delta"}
+{"t": 8.7534, "text": "\", \"text\": \"ok\""}
+{"t": 8.7913, "text": "}) + \"\\r"}
+{"t": 8.8313, "text": "\\n\"\n        self.ass"}
+{"t": 8.8708, "text": "ertEqual(parse_"}
+{"t": 8.9115, "text": "event(line, s), \""}
+{"t": 8.9525, "text": "ok\")\n\n    def test_text"}
+{"t": 8.9921, "text": "_whitespace_preser"}
+{"t": 9.0304, "text": "ved(self):\n        s ="}
+{"t": 9.0715, "text": " StreamState()\n        line"}
+{"t": 9.1092, "text": " = delta({\"type\": \""}
+{"t": 9.1512, "text": "text_delta\", \"text\":"}
+{"t": 9.1919, "text": " \"  a\\n\\"}
+{"t": 9.2313, "text": "n\"})\n        self.ass"}
+{"t": 9.2712, "text": "ertEqual(parse_"}
+{"t": 9.3169, "text": "event(line, s), \"  "}
+{"t": 9.355, "text": "a\\n\\n\")\n\n    "}
+{"t": 9.3914, "text": "def test_non_text_de"}
+{"t": 9.4411, "text": "ltas_not_displayed"}
+{"t": 9.4799, "text": "(self):\n        payloads"}
+{"t": 9.5098, "text": " = (\n            {\"type\":"}
+{"t": 9.5521, "text": " \"input_json_delta\","}
+{"t": 9.5971, "text": " \"partial_json\": '{"}
+{"t": 9.6417, "text": "\"file\":"}
+{"t": 9.6739, "text": "'},\n            {\"type\":"}
+{"t": 9.7198, "text": " \"thinking_delta\","}
+{"t": 9.761, "text": " \"thinking\": \"sec"}
+{"t": 9.7987, "text": "ret\"},\n            {\"type"}
+{"t": 9.8373, "text": "\": \"signature_delta\","}
+{"t": 9.8719, "text": " \"signature\": \"abc\""}
+{"t": 9.9169, "text": "},\n        )\n        for pay"}
+{"t": 9.9562, "text": "load in payloads:\n            "}
+{"t": 10.0035, "text": "with self.subTest(k"}
+{"t": 10.0441, "text": "ind=payload[\"type\"]"}
+{"t": 10.0722, "text": "):\n                self.assertI"}
+{"t": 10.1181, "text": "sNone(parse_event"}
+{"t": 10.152, "text": "(delta(payload), St"}
+{"t": 10.1987, "text": "reamState()))\n\n    def"}
+{"t": 10.2332, "text": " test_multiple_tool"}
+{"t": 10.2726, "text": "_uses_accumulate"}
+{"t": 10.3135, "text": "(self):\n        s = St"}
+{"t": 10.3612, "text": "reamState()\n        self."}
+{"t": 10.3931, "text": "assertIsNone(par"}
+{"t": 10.4322, "text": "se_event(tool_start"}
+{"t": 10.484, "text": "(0, \"Read\"),"}
+{"t": 10.5155, "text": " s))\n        self.assert"}
+{"t": 10.5531, "text": "IsNone(parse_"}
+{"t": 10.6017, "text": "event(tool_start(1"}
+{"t": 10.6356, "text": ", \"Bash\"), s"}
+{"t": 10.6879, "text": "))\n        self.assertE"}
+{"t": 10.7152, "text": "qual(s.tool_"}
+{"t": 10.7592, "text": "uses, 2)\n\n    "}
+{"t": 10.8017, "text": "# Hypothèse :"}
+{"t": 10.8372, "text": " le message"}
+{"t": 10.871, "text": " compl"}
+{"t": 10.9745, "text": "et ne rec"}
+{"t": 10.9748, "text": "ompte pas l"}
+{"t": 11.0043, "text": "'outil dé"}
+{"t": 11.0351, "text": "jà streamé\n    def"}
+{"t": 11.074, "text": " test_tool_use"}
+{"t": 11.118, "text": "_not_counted_twice"}
+{"t": 11.1512, "text": "(self):\n        s = St"}
+{"t": 11.1909, "text": "reamState()\n        parse"}
+{"t": 11.2313, "text": "_event(tool_start("}
+{"t": 11.2718, "text": "0, \"Read\"), s"}
+{"t": 11.3121, "text": ")\n        parse_event("}
+{"t": 11.3511, "text": "ev(type=\"assistant"}
+{"t": 11.3919, "text": "\", message={\""}
+{"t": 11.4369, "text": "content\": [\n            {\"type"}
+{"t": 11.4705, "text": "\": \"tool_use\", \""}
+{"t": 11.5101, "text": "name\": \"Read\"}]"}
+{"t": 11.5512, "text": "}), s)\n        self."}
+{"t": 11.5977, "text": "assertEqual(s."}
+{"t": 11.6374, "text": "tool_uses, 1"}
+{"t": 11.67, "text": ")\n\n    def test_error_"}
+{"t": 11.7149, "text": "result_is_kept(self"}
+{"t": 11.7501, "text": "):\n        s = Stream"}
+{"t": 11.7956, "text": "State()\n        line"}
+{"t": 11.8315, "text": " = ev(type=\"result\","}
+{"t": 11.8708, "text": " subtype=\"error_during_"}
+{"t": 11.911, "text": "execution\", is_error=True"}
+{"t": 11.9547, "text": ")\n        self.assertI"}
+{"t": 11.992, "text": "sNone(parse_event"}
+{"t": 12.032, "text": "(line, s))\n        self"}
+{"t": 12.0754, "text": ".assertIsNotN"}
+{"t": 12.1103, "text": "one(s.result)\n        "}
+{"t": 12.1511, "text": "self.assertT"}
+{"t": 12.1906, "text": "rue(s.result[\"is"}
+{"t": 12.2393, "text": "_error\"])"}
+{"t": 12.2717, "text": "\n\n    # Hypothèse"}
+{"t": 12.3118, "text": " : un événement sans session_"}
+{"t": 12.3537, "text": "id n'efface pas l"}
+{"t": 12.3916, "text": "'identifiant connu"}
+{"t": 12.4345, "text": "\n    def test_miss"}
+{"t": 12.472, "text": "ing_session_id_does_"}
+{"t": 12.5118, "text": "not_erase_it(self"}
+{"t": 12.5516, "text": "):\n        s = Stream"}
+{"t": 12.5952, "text": "State()\n        parse_event"}
+{"t": 12.6318, "text": "(ev(type=\"system\","}
+{"t": 12.6719, "text": " subtype=\"init\"), s"}
+{"t": 12.7117, "text": ")\n        parse_event("}
+{"t": 12.7525, "text": "json.dumps({\"type"}
+{"t": 12.7925, "text": "\": \"system"}
+{"t": 12.8366, "text": "\", \"subtype\": \"status"}
+{"t": 12.8768, "text": "\"}), s)\n        self"}
+{"t": 12.9116, "text": ".assertEqual(s"}
+{"t": 12.9541, "text": ".session_id, SID)"}
+{"t": 12.9931, "text": "\n\n    # Hypothè"}
+{"t": 13.0313, "text": "se : un sim"}
+{"t": 13.0699, "text": "ple avertissement de"}
+{"t": 13.1112, "text": " quota n'est pas un"}
+{"t": 13.1527, "text": " blocage\n    def test_"}
+{"t": 13.1907, "text": "rate_limit_warning"}
+{"t": 13.2342, "text": "_is_not_a_block"}
+{"t": 13.2714, "text": "(self):\n        s = St"}
+{"t": 13.3105, "text": "reamState()\n        parse"}
+{"t": 13.3513, "text": "_event(ev(type=\""}
+{"t": 13.3904, "text": "rate_limit_event\","}
+{"t": 13.4319, "text": "\n                       rate_limit"}
+{"t": 13.4722, "text": "_info={\"status\": \"all"}
+{"t": 13.515, "text": "owed_warning\"}),"}
+{"t": 13.5509, "text": " s)\n        self.assert"}
+{"t": 13.5912, "text": "IsNone(s.r"}
+{"t": 13.6315, "text": "ate_limited)\n\n    #"}
+{"t": 13.6746, "text": " Hypothèse : un"}
+{"t": 13.713, "text": " événement incomplet est "}
+{"t": 13.7512, "text": "ignoré sans ex"}
+{"t": 13.7929, "text": "ception\n    def test_incom"}
+{"t": 13.8321, "text": "plete_events_do_not"}
+{"t": 13.8711, "text": "_crash(self):\n        "}
+{"t": 13.9118, "text": "lines = (\n            ev"}
+{"t": 13.9522, "text": "(type=\"stream_event\""}
+{"t": 13.9939, "text": "),\n            stream({}),"}
+{"t": 14.0303, "text": "\n            stream({\"type\":"}
+{"t": 14.0719, "text": " \"content_block_start\"}"}
+{"t": 14.114, "text": "),\n            stream({\"type"}
+{"t": 14.1532, "text": "\": \"content_block_delta"}
+{"t": 14.1914, "text": "\"}),\n            ev("}
+{"t": 14.2335, "text": "type=\"rate_limit_"}
+{"t": 14.2739, "text": "event\"),\n        )\n        "}
+{"t": 14.3127, "text": "for line in lines:\n            "}
+{"t": 14.3521, "text": "with self.subTest(line"}
+{"t": 14.3908, "text": "=line):\n                s = St"}
+{"t": 14.4335, "text": "reamState()\n                self."}
+{"t": 14.4725, "text": "assertIsNone(par"}
+{"t": 14.5134, "text": "se_event(line, s))"}
+{"t": 14.5561, "text": "\n                self.assertEq"}
+{"t": 14.5923, "text": "ual(s.tool_u"}
+{"t": 14.6349, "text": "ses, 0)\n                self"}
+{"t": 14.6718, "text": ".assertIsNone("}
+{"t": 14.713, "text": "s.rate_limited)"}
+{"t": 14.7552, "text": "\n\n\nif __name__ == \""}
+{"t": 14.793, "text": "__main__\":\n    unitt"}
+{"t": 14.8318, "text": "est.main()\n```"}
+{"t": 14.8718, "text": "\n\nJe n'ai pas ex"}
+{"t": 14.9133, "text": "écuté ces tests."}
+{"t": 14.9548, "text": " Pour l"}
+{"t": 14.994, "text": "ancer les"}
+{"t": 15.0316, "text": " deux fichiers,"}
+{"t": 15.0712, "text": " depuis le dossier du"}
+{"t": 15.1109, "text": " projet :\n\n```bash"}
+{"t": 15.1527, "text": "\npython -m unittest -v"}
+{"t": 15.1938, "text": " test_poc_"}
+{"t": 15.2307, "text": "extra"}
+{"t": 15.2717, "text": "\npython"}
+{"t": 15.3108, "text": " -m unittest disc"}
+{"t": 15.3513, "text": "over -v"}
+{"t": 15.3938, "text": "\n```\n\nAvec `po"}
+{"t": 15.4321, "text": "c.py`, je p"}
+{"t": 15.4715, "text": "ourrais vérifier les"}
+{"t": 15.5119, "text": " hypothèses et "}
+{"t": 15.5525, "text": "ajouter des cas prop"}
+{"t": 15.5917, "text": "res à son implémentation."}
+{"t": 15.6317, "text": " Deux comportements restent"}
+{"t": 15.6722, "text": " à définir av"}
+{"t": 15.7137, "text": "ant de les tester : un"}
+{"t": 15.7529, "text": " `rejected` suivi"}
+{"t": 15.7939, "text": " d"}
+{"t": 15.8334, "text": "'un `allowed`"}
+{"t": 15.8745, "text": " doit-il l"}
+{"t": 15.9185, "text": "ever le blocage ?"}
+{"t": 15.9505, "text": " Faut-il ins"}
+{"t": 15.9918, "text": "érer un séparateur ent"}
+{"t": 16.0388, "text": "re deux blocs de tex"}
+{"t": 16.0712, "text": "te,"}
+{"t": 16.1119, "text": " par exemple avant et après"}
+{"t": 16.1511, "text": " un appel d'outil "}
+{"t": 16.1937, "text": "?"}

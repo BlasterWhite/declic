@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Déclic
+Comment=Capture d'écran → Claude, en deux gestes
+Exec=declic show
+Icon=fr.declic.Declic
+Terminal=false
+Categories=Utility;
+StartupNotify=false
+X-GNOME-UsesNotifications=false

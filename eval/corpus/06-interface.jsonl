@@ -1,0 +1,77 @@
+{"t": 0.0, "text": "Import"}
+{"t": 0.1376, "text": "ez"}
+{"t": 0.138, "text": " le fichier av"}
+{"t": 0.1384, "text": "ec NetworkManager ("}
+{"t": 0.1388, "text": "`n"}
+{"t": 0.1391, "text": "mcli`), q"}
+{"t": 0.1542, "text": "ui gère W"}
+{"t": 0.1983, "text": "ireGuard nativement :"}
+{"t": 0.2386, "text": "\n\n```b"}
+{"t": 0.2832, "text": "ash\nsudo nmc"}
+{"t": 0.3183, "text": "li connection import type wiregu"}
+{"t": 0.359, "text": "ard file /chemin/v"}
+{"t": 0.4018, "text": "ers/wg0.conf"}
+{"t": 0.4391, "text": "\n```\n\n-"}
+{"t": 0.4792, "text": " Le nom du fichier"}
+{"t": 0.5211, "text": " sans `.conf` dev"}
+{"t": 0.5616, "text": "ient le nom de l'inter"}
+{"t": 0.6017, "text": "face. Il doit être"}
+{"t": 0.6416, "text": " valide :"}
+{"t": 0.6803, "text": " 15 caractères ma"}
+{"t": 0.7198, "text": "ximum, sans espaces"}
+{"t": 0.7617, "text": " (par exemple `wg"}
+{"t": 0.8008, "text": "0.conf`).\n-"}
+{"t": 0.8406, "text": " La connexion s"}
+{"t": 0.8817, "text": "'active généralement dès l"}
+{"t": 0.9231, "text": "'import. "}
+{"t": 0.9612, "text": "Ensuite, p"}
+{"t": 1.0017, "text": "our la g"}
+{"t": 1.0422, "text": "érer :"}
+{"t": 1.092, "text": "\n\n```bash\nnmcli"}
+{"t": 1.1216, "text": " connection up wg0"}
+{"t": 1.1609, "text": "\nnmcli connection down w"}
+{"t": 1.2035, "text": "g0\nnmcli conn"}
+{"t": 1.2533, "text": "ection modify wg0 conn"}
+{"t": 1.2822, "text": "ection.autoconnect no"}
+{"t": 1.3214, "text": "   # p"}
+{"t": 1.3619, "text": "as de connexion automatique"}
+{"t": 1.4015, "text": "\n```\n\n**Par l'"}
+{"t": 1.4522, "text": "interface** ("}
+{"t": 1.487, "text": "Paramètres > Rése"}
+{"t": 1.529, "text": "au > VPN) : c"}
+{"t": 1.5687, "text": "liquez sur **[+"}
+{"t": 1.6014, "text": "]**, puis s"}
+{"t": 1.6427, "text": "ur **« Importer dep"}
+{"t": 1.6827, "text": "uis un fichier… »"}
+{"t": 1.7215, "text": "** et choisissez votre"}
+{"t": 1.7627, "text": " `.conf`."}
+{"t": 1.8032, "text": " Si votre version "}
+{"t": 1.8427, "text": "ne propose pas c"}
+{"t": 1.8837, "text": "ette option ou ref"}
+{"t": 1.9227, "text": "use le fichier, ut"}
+{"t": 1.9618, "text": "ilisez la commande "}
+{"t": 2.0021, "text": "ci-dessus.\n\n**"}
+{"t": 2.042, "text": "V"}
+{"t": 2.0819, "text": "érification :**\n\n```bash"}
+{"t": 2.1223, "text": "\nnmcli connection show"}
+{"t": 2.1611, "text": " --active"}
+{"t": 2.2029, "text": "\nip add"}
+{"t": 2.2412, "text": "r show wg0\nsud"}
+{"t": 2.2816, "text": "o wg show    # néc"}
+{"t": 2.3259, "text": "essite wireguard-t"}
+{"t": 2.3636, "text": "ools :"}
+{"t": 2.4026, "text": " sudo dnf install w"}
+{"t": 2.4418, "text": "ireguard-tools\n```"}
+{"t": 2.4828, "text": "\n\nDans `sudo"}
+{"t": 2.5222, "text": " wg show`, une lig"}
+{"t": 2.5618, "text": "ne `latest handshake`"}
+{"t": 2.6012, "text": " ind"}
+{"t": 2.6418, "text": "ique que le tunnel commun"}
+{"t": 2.6822, "text": "ique avec le serveur."}
+{"t": 2.7212, "text": " Si elle n'appar"}
+{"t": 2.7622, "text": "aît pas, générez du"}
+{"t": 2.8016, "text": " trafic à"}
+{"t": 2.8413, "text": " travers le V"}
+{"t": 2.8818, "text": "PN, puis vérif"}
+{"t": 2.9223, "text": "iez à"}
+{"t": 2.9638, "text": " nouveau."}

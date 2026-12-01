@@ -1,0 +1,33 @@
+date	modele	via	lean	source	contexte_s	premier_mot_s	total_s	api_s	outils	note
+2026-12-01 15:55:42	sonnet	inline	1	image	0.04	1.92	4.48	2.24	0	synthetique erreur python
+2026-12-01 15:55:46	sonnet	inline	1	image	0.06	2.62	3.44	1.82	0	synthetique qcm
+2026-12-01 15:55:58	sonnet	read	1	image	0.03	3.71	4.49	3.04	1	synthetique erreur python
+2026-12-01 15:56:01	sonnet	read	1	image	0.06	2.60	3.39	1.86	1	synthetique qcm court
+2026-12-01 15:56:04	haiku	inline	1	image	0.04	1.70	2.52	0.96	0	synthetique qcm court
+2026-12-01 15:56:08	sonnet	inline	0	image	0.05	1.24	3.79	2.32	0	synthetique erreur python
+2026-12-01 15:56:36	sonnet	inline	1	image	0.03	1.61	3.90	2.17	0	bench erreur
+2026-12-01 15:56:40	sonnet	inline	0	image	0.07	1.16	3.57	2.15	0	bench erreur
+2026-12-01 15:56:45	sonnet	read	1	image	0.09	4.37	5.15	3.49	1	bench erreur
+2026-12-01 15:56:50	sonnet	read	0	image	0.04	4.16	5.01	3.49	1	bench erreur
+2026-12-01 15:56:54	sonnet	inline	1	image	0.03	1.10	3.34	2.04	0	bench erreur
+2026-12-01 16:03:07	sonnet	inline	0	image	0.03	1.10	13.19	10.57	0	bench erreur
+2026-12-01 16:03:12	sonnet	read	1	image	0.06	4.37	5.05	3.70	1	bench erreur
+2026-12-01 16:03:17	sonnet	read	0	image	0.04	4.83	5.57	4.29	1	bench erreur
+2026-12-01 16:03:22	sonnet	inline	1	image	0.05	2.29	4.26	3.05	0	bench erreur
+2026-12-01 16:03:25	sonnet	inline	0	image	0.02	1.00	3.15	1.96	0	bench erreur
+2026-12-01 16:03:30	sonnet	read	1	image	0.02	4.06	4.77	3.66	1	bench erreur
+2026-12-01 16:03:36	sonnet	read	0	image	0.02	5.49	6.05	5.08	1	bench erreur
+2026-12-01 16:13:47	sonnet	-	1	texte	0.07	0.91	2.68	1.57	0	
+2026-12-01 16:14:08	sonnet	inline	1	image	0.09	1.05	3.76	2.64	0	
+2026-12-01 16:14:33	sonnet	inline	1	image	0.09	1.01	2.66	1.40	0	
+2026-12-01 16:17:53	sonnet	inline	1	image	0.02	1.57	3.96	2.57	0	corpus 01-erreur-python
+2026-12-01 16:17:56	sonnet	inline	1	image	0.03	1.11	2.84	1.58	0	corpus 02-qcm
+2026-12-01 16:18:00	sonnet	-	1	texte	0.00	0.93	3.62	2.44	0	corpus 03-erreur-rust
+2026-12-01 16:18:03	sonnet	-	1	texte	0.00	1.29	3.45	2.11	0	corpus 04-maths
+2026-12-01 16:18:09	sonnet	-	1	texte	0.00	0.94	6.12	4.93	0	corpus 05-tableau
+2026-12-01 16:18:14	sonnet	-	1	texte	0.00	0.94	4.68	3.55	0	corpus 06-interface
+2026-12-01 16:18:17	sonnet	inline	1	image	0.10	0.97	2.59	1.47	0	corpus 07-document
+2026-12-01 16:18:22	sonnet	-	1	texte	0.00	0.86	4.89	3.78	0	corpus 08-erreur-sql
+2026-12-01 16:18:44	sonnet	-	1	texte	0.00	5.10	21.69	20.99	0	corpus 09-long-code
+2026-12-01 16:18:52	sonnet	-	1	texte	0.00	1.17	3.24	2.11	0	corpus 07
+2026-12-01 16:19:01	sonnet	-	1	texte	0.00	0.97	3.96	2.79	0	corpus 10

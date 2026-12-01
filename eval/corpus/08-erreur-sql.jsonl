@@ -1,0 +1,82 @@
+{"t": 0.0, "text": "L"}
+{"t": 0.328, "text": "'ins"}
+{"t": 0.3289, "text": "ertion éch"}
+{"t": 0.3295, "text": "oue parce q"}
+{"t": 0.3302, "text": "u'une ligne av"}
+{"t": 0.3308, "text": "ec `email = al"}
+{"t": 0.3311, "text": "ice@example.com` existe"}
+{"t": 0.3313, "text": " déjà ("}
+{"t": 0.3319, "text": "contrainte `users_email"}
+{"t": 0.3805, "text": "_key`) ; pour"}
+{"t": 0.4124, "text": " un"}
+{"t": 0.4568, "text": " upsert, utilise `"}
+{"t": 0.5053, "text": "ON CONFLICT"}
+{"t": 0.5343, "text": "`"}
+{"t": 0.5779, "text": ".\n\n**Correctif**"}
+{"t": 0.6144, "text": " (les colonnes aut"}
+{"t": 0.6533, "text": "res que `email` sont des"}
+{"t": 0.7002, "text": " exemples, `"}
+{"t": 0.7426, "text": "name` est"}
+{"t": 0.778, "text": " à ad"}
+{"t": 0.8145, "text": "apter à ta table) :"}
+{"t": 0.8539, "text": "\n\n```sql\nINSER"}
+{"t": 0.8947, "text": "T INTO users (email,"}
+{"t": 0.9343, "text": " name)\nVALUES "}
+{"t": 0.9745, "text": "('alice@example.com',"}
+{"t": 1.0161, "text": " 'Alice')"}
+{"t": 1.0559, "text": "\nON CONFLICT ("}
+{"t": 1.0969, "text": "email)\nDO UPD"}
+{"t": 1.1352, "text": "ATE SET name = EX"}
+{"t": 1.1771, "text": "CLUDED.name"}
+{"t": 1.2141, "text": "\nRETURNING *;"}
+{"t": 1.2544, "text": "\n```\n\n- `"}
+{"t": 1.2976, "text": "ON CONFLICT ("}
+{"t": 1.3392, "text": "email)` cible l"}
+{"t": 1.3744, "text": "'index unique s"}
+{"t": 1.4148, "text": "ur `email`.\n- `"}
+{"t": 1.4554, "text": "EXCLUDED`"}
+{"t": 1.4959, "text": " dés"}
+{"t": 1.5353, "text": "igne la ligne que t"}
+{"t": 1.5808, "text": "u ess"}
+{"t": 1.6165, "text": "ayais d'insérer."}
+{"t": 1.6586, "text": "\n- Seules les colon"}
+{"t": 1.6971, "text": "nes listées dans `S"}
+{"t": 1.735, "text": "ET` sont modifiées"}
+{"t": 1.7756, "text": ".\n- Pour ign"}
+{"t": 1.8145, "text": "orer le"}
+{"t": 1.8543, "text": " doublon sans rien m"}
+{"t": 1.8949, "text": "ettre à jour, util"}
+{"t": 1.9348, "text": "ise `ON CONFL"}
+{"t": 1.9751, "text": "ICT (email) DO N"}
+{"t": 2.0157, "text": "OTHING`. D"}
+{"t": 2.0547, "text": "ans ce cas, `R"}
+{"t": 2.096, "text": "ETURNING` ne ren"}
+{"t": 2.1399, "text": "voie aucune lig"}
+{"t": 2.176, "text": "ne pour le doublon."}
+{"t": 2.2166, "text": "\n- Si un"}
+{"t": 2.2569, "text": " même `INSERT` cont"}
+{"t": 2.3042, "text": "ient deux fois le même email"}
+{"t": 2.3367, "text": ", `DO UPDAT"}
+{"t": 2.3743, "text": "E` échoue. Il"}
+{"t": 2.4166, "text": " faut al"}
+{"t": 2.4584, "text": "ors dédoublonner les"}
+{"t": 2.4956, "text": " données"}
+{"t": 2.5355, "text": " avant l'insertion."}
+{"t": 2.5751, "text": "\n\n**Vérification :**"}
+{"t": 2.6199, "text": " exécute la requête deux"}
+{"t": 2.655, "text": " fois en"}
+{"t": 2.6948, "text": " changeant `"}
+{"t": 2.7359, "text": "name` la se"}
+{"t": 2.7755, "text": "conde fois. Auc"}
+{"t": 2.8148, "text": "une erreur 23505 "}
+{"t": 2.8553, "text": "ne doit apparaître"}
+{"t": 2.8962, "text": " sur `email`."}
+{"t": 2.9354, "text": " Ensuite,"}
+{"t": 2.9759, "text": " cette requête doit renv"}
+{"t": 3.0145, "text": "oyer une seule lig"}
+{"t": 3.0558, "text": "ne, avec le nouve"}
+{"t": 3.095, "text": "au nom :\n\n```sql"}
+{"t": 3.1356, "text": "\nSELECT * FRO"}
+{"t": 3.1765, "text": "M users WHERE email ="}
+{"t": 3.2153, "text": " 'alice@example.com"}
+{"t": 3.2545, "text": "';\n```"}

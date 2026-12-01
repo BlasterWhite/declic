@@ -1,0 +1,32 @@
+[package]
+name = "declic"
+version = "0.3.0"
+edition = "2024"
+publish = false
+description = "Capture d'écran → Claude, en deux gestes"
+
+[dependencies]
+# gtk4cmark 0.0.4 impose gtk4 0.10 / sourceview5 0.10 : toute l'interface reste sur ces versions.
+gtk4 = { version = "0.10", features = ["v4_18"] }
+libadwaita = { version = "0.8", features = ["v1_7"] }
+sourceview5 = "0.10"
+gtk4cmark = "0.0.4"
+mdstream = "0.3.0"
+ashpd = { version = "0.14", default-features = false, features = ["async-io", "global_shortcuts", "screenshot"] }
+futures-util = "0.3"
+futures-channel = "0.3"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "bmp"] }
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.9"
+# Réglages modifiés sans perdre les commentaires du fichier.
+toml_edit = "0.25"
+# Historique local (F17).
+# SQLite du système (paquet sqlite-devel) : pas de compilation du code C embarqué.
+rusqlite = "0.37"
+# Mode clé API : client HTTP bloquant dans un fil, sans tokio.
+ureq = { version = "3", default-features = false, features = ["rustls", "json"] }
+async-channel = "2"
+# Icône de la zone de notification (F22), protocole StatusNotifierItem.
+ksni = { version = "0.3", default-features = false, features = ["blocking", "async-io"] }

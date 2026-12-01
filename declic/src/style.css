@@ -1,0 +1,264 @@
+/* Déclic — d'après design-system/composants.css (préfixe dc-) et maquettes/.
+   Couleurs : uniquement les jetons --dc-* (theme.rs), qui suivent le thème clair/sombre. */
+
+/* Fenêtre (Window) */
+window.declic {
+  border-radius: 18px;
+  background: var(--dc-window-bg);
+  color: var(--dc-fg);
+  font-family: "Adwaita Sans", Inter, Cantarell, sans-serif;
+}
+
+/* Barre du haut : puces + champ (Entry) */
+.topbar {
+  background: var(--dc-view-bg);
+  border-bottom: 1px solid var(--dc-border);
+  padding: 12px 16px;
+  min-height: 34px;
+}
+.declic-entry {
+  font-size: 17px;
+}
+textview.declic-entry,
+textview.declic-entry > text {
+  background: transparent;
+  color: var(--dc-fg);
+}
+.placeholder {
+  color: var(--dc-fg-dim);
+}
+.followup {
+  background: var(--dc-view-bg);
+  border-top: 1px solid var(--dc-border);
+  padding: 12px 16px;
+}
+
+/* Puce de capture (CaptureChip) */
+.chip {
+  background: var(--dc-card-bg);
+  border-radius: 12px;
+  box-shadow: var(--dc-shadow-card);
+  padding: 4px 8px 4px 4px;
+}
+.chip image {
+  color: var(--dc-fg-dim);
+  margin-left: 6px;
+}
+.thumb {
+  border-radius: 6px;
+}
+.chip-remove {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  color: var(--dc-fg-dim);
+}
+.chip-remove image {
+  margin: 0;
+}
+.caption-heading {
+  font-size: 12px;
+  font-weight: 700;
+}
+.caption {
+  font-size: 12px;
+}
+.dim-label {
+  color: var(--dc-fg-dim);
+  opacity: 1;
+}
+
+/* Touche (Keycap) */
+.keycap {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dc-fg-dim);
+  background: var(--dc-view-bg);
+  border: 1px solid var(--dc-border);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  padding: 1px 6px 0;
+  min-width: 8px;
+}
+
+/* Liste d'actions (QuickMenu, ActionRow) */
+.list-area {
+  background: var(--dc-window-bg);
+  padding: 8px;
+}
+.list-title {
+  padding: 8px 12px 4px;
+}
+list.actions {
+  background: transparent;
+}
+list.actions > row {
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 2px;
+  min-height: 32px;
+}
+list.actions > row:hover {
+  background: var(--dc-row-hover);
+}
+list.actions > row:selected {
+  background: var(--dc-accent-tint);
+  color: var(--dc-fg);
+}
+.action-icon {
+  color: var(--dc-fg-dim);
+}
+list.actions > row:selected .action-icon {
+  color: var(--dc-accent);
+}
+.action-title {
+  font-size: 15px;
+}
+
+/* Pied (Footer) */
+.footer {
+  background: var(--dc-window-bg);
+  border-top: 1px solid var(--dc-border);
+  padding: 8px 16px;
+  color: var(--dc-fg-dim);
+}
+.flash {
+  color: var(--dc-accent);
+  font-weight: 700;
+}
+
+/* Bandeaux (Banner) */
+.banners {
+  background: var(--dc-view-bg);
+  padding: 16px;
+}
+.banner {
+  background: var(--dc-error-bg);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: var(--dc-fg);
+}
+.banner-icon {
+  color: var(--dc-error);
+}
+.banner-title {
+  font-weight: 700;
+  color: var(--dc-error);
+}
+.banner.info {
+  background: var(--dc-info-bg);
+}
+.banner.info .banner-icon {
+  color: var(--dc-link);
+}
+.banner.info .banner-title {
+  color: var(--dc-fg);
+}
+.banner button {
+  background: var(--dc-button-bg);
+  color: var(--dc-fg);
+  font-weight: 600;
+  border-radius: 6px;
+  min-height: 34px;
+  padding: 0 16px;
+}
+
+/* Réponse (Answer) */
+.answer-area {
+  background: var(--dc-view-bg);
+}
+.conversation {
+  padding: 16px;
+}
+.cmark-label {
+  font-size: 15px;
+  color: var(--dc-fg);
+}
+.cmark-label link {
+  color: var(--dc-link);
+}
+.summary .cmark-label {
+  font-size: 17px;
+  font-weight: 700;
+}
+.short-answer .cmark-label {
+  font-size: 28px;
+  font-weight: 800;
+}
+.pill {
+  background: var(--dc-accent-tint);
+  border-radius: 9999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.spark {
+  color: var(--dc-spark);
+}
+.caret {
+  background: var(--dc-spark);
+  border-radius: 2px;
+  min-width: 8px;
+  min-height: 18px;
+}
+.user-turn {
+  background: var(--dc-accent-tint);
+  color: var(--dc-fg);
+  border-radius: 12px;
+  padding: 6px 12px;
+}
+
+/* Bloc de code (CodeBlock) */
+.code-block {
+  background: var(--dc-code-bg);
+  border: 1px solid var(--dc-border);
+  border-radius: 12px;
+}
+.code-header {
+  border-bottom: 1px solid var(--dc-border);
+  padding: 4px 4px 4px 12px;
+}
+.code-lang {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dc-fg-dim);
+}
+.code-copy {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dc-fg);
+  min-height: 26px;
+  padding: 0 4px 0 8px;
+}
+.code-copy image {
+  color: var(--dc-fg-dim);
+}
+.code-block textview,
+.code-block textview > text {
+  background: var(--dc-code-bg);
+  font-family: "Adwaita Mono", "JetBrains Mono", monospace;
+  font-size: 14px;
+}
+
+/* gtk4cmark (code dans les listes, tableaux) */
+.cmark-codeblock {
+  background: var(--dc-code-bg);
+  border: 1px solid var(--dc-border);
+  border-radius: 12px;
+}
+.cmark-codeblock-header {
+  padding: 4px 12px;
+}
+.cmark-codeblock-lang {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dc-fg-dim);
+}
+.cmark-table {
+  border: 1px solid var(--dc-border);
+  border-radius: 12px;
+}
+.cmark-table-cell {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--dc-border);
+}

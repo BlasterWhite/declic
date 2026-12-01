@@ -1,0 +1,3 @@
+- **Base :** QUIC est un protocole de transport multiplexé sur UDP, standardisé par l'IETF en 2021 (RFC 9000), sur lequel repose HTTP/3.
+- **Performances :** TLS 1.3 est intégré à la poignée de main, ce qui permet une connexion chiffrée en 1 aller-retour, voire 0 à la reprise de session. La perte d'un paquet ne bloque que le flux concerné, ce qui supprime le blocage en tête de file propre à TCP au niveau transport.
+- **Mobilité :** grâce aux identifiants de connexion, on peut changer de réseau (par exemple du Wi-Fi à la 4G) sans renégocier la connexion.

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Déclic (processus résident)
+Exec=declic daemon
+Icon=fr.declic.Declic
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+X-GNOME-AutoRestart=true

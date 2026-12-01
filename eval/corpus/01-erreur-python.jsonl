@@ -1,0 +1,44 @@
+{"t": 0.0, "text": "La"}
+{"t": 0.1841, "text": " cause est que"}
+{"t": 0.1846, "text": " `"}
+{"t": 0.185, "text": "main.py` utilise `"}
+{"t": 0.1853, "text": "json`"}
+{"t": 0.1858, "text": " à"}
+{"t": 0.186, "text": " la ligne 12 s"}
+{"t": 0.2085, "text": "ans que"}
+{"t": 0.252, "text": " le module soit importé."}
+{"t": 0.2907, "text": "\n\n**Correctif :**"}
+{"t": 0.3305, "text": " ajoute"}
+{"t": 0.3705, "text": " l"}
+{"t": 0.4147, "text": "'import en haut de `/"}
+{"t": 0.4556, "text": "home/m/proj/main"}
+{"t": 0.4922, "text": ".py` :"}
+{"t": 0.5314, "text": "\n\n```python\nimport json"}
+{"t": 0.5724, "text": "\n```\n\nTu"}
+{"t": 0.6127, "text": " peux aussi profiter"}
+{"t": 0.6513, "text": " de la"}
+{"t": 0.6974, "text": " correction pour fermer pro"}
+{"t": 0.7354, "text": "prement le fichier à la"}
+{"t": 0.7848, "text": " ligne 12 :"}
+{"t": 0.8151, "text": "\n\n```python\nwith open(\"config."}
+{"t": 0.8519, "text": "json\") as f:\n    data"}
+{"t": 0.8938, "text": " = json.load(f)"}
+{"t": 0.9344, "text": "\n```\n\n**Vérification :"}
+{"t": 0.9747, "text": "** relance le"}
+{"t": 1.0161, "text": " script dep"}
+{"t": 1.0536, "text": "uis le dossier du proj"}
+{"t": 1.0976, "text": "et. La"}
+{"t": 1.1349, "text": " `NameError` do"}
+{"t": 1.1741, "text": "it disparaître.\n\n```"}
+{"t": 1.2145, "text": "bash\ncd /"}
+{"t": 1.2537, "text": "home/m/proj && python"}
+{"t": 1.3036, "text": "3"}
+{"t": 1.3339, "text": " main.py\n```\n\n`"}
+{"t": 1.3721, "text": "config"}
+{"t": 1.4155, "text": ".json` est cherché d"}
+{"t": 1.4646, "text": "ans le dossier courant,"}
+{"t": 1.4938, "text": " et non d"}
+{"t": 1.5333, "text": "ans celui du script,"}
+{"t": 1.573, "text": " d"}
+{"t": 1.6177, "text": "'où le `cd`"}
+{"t": 1.6529, "text": "."}

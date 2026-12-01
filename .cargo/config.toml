@@ -1,0 +1,3 @@
+# Machine de dev avec 7 Go de RAM : 8 compilations en parallèle la saturent.
+[build]
+jobs = 2

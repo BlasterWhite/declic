@@ -1,0 +1,15 @@
+[workspace]
+resolver = "3"
+members = ["declic"]
+exclude = ["eval"]
+
+[profile.release]
+# Pas d'informations de débogage complètes : la machine de dev a peu de mémoire.
+debug = "line-tables-only"
+
+[profile.dev]
+debug = "line-tables-only"
+
+# gtk4cmark affiche « unhandled node » sur stdout quand ses debug_assertions sont actives.
+[profile.dev.package.gtk4cmark]
+debug-assertions = false

@@ -1,0 +1,49 @@
+{"t": 0.0, "text": "La"}
+{"t": 0.2543, "text": " cause :"}
+{"t": 0.2548, "text": " `first`"}
+{"t": 0.2553, "text": " est une référence vers un"}
+{"t": 0.2557, "text": " élément de `v`, enc"}
+{"t": 0.256, "text": "ore utilisée à la "}
+{"t": 0.2593, "text": "ligne 5, alors que"}
+{"t": 0.3061, "text": " `v.push(4)`"}
+{"t": 0.3468, "text": " em"}
+{"t": 0.3819, "text": "prunte `v` en"}
+{"t": 0.4195, "text": " mutable. `push` pe"}
+{"t": 0.4599, "text": "ut réallouer le vec"}
+{"t": 0.5023, "text": "teur, et"}
+{"t": 0.5397, "text": " `first` pointerait al"}
+{"t": 0.5796, "text": "ors v"}
+{"t": 0.6234, "text": "ers une mémoire libér"}
+{"t": 0.6601, "text": "ée.\n\n**Correctif"}
+{"t": 0.6996, "text": "** : si"}
+{"t": 0.7416, "text": " les"}
+{"t": 0.7795, "text": " éléments sont `"}
+{"t": 0.8195, "text": "Copy` (ent"}
+{"t": 0.8614, "text": "iers,"}
+{"t": 0.8997, "text": " par exemple), copie"}
+{"t": 0.9395, "text": " la valeur au lieu"}
+{"t": 0.9796, "text": " de"}
+{"t": 1.0197, "text": " la"}
+{"t": 1.0627, "text": " référencer :"}
+{"t": 1.1037, "text": "\n\n```rust\nlet first = v"}
+{"t": 1.1446, "text": "[0];\nv.push("}
+{"t": 1.1827, "text": "4);\nprintln!(\"{first"}
+{"t": 1.2193, "text": "}\");\n```\n\nAutres"}
+{"t": 1.2659, "text": " options :\n- **Type non"}
+{"t": 1.2997, "text": " `Copy`** (`"}
+{"t": 1.3402, "text": "String`, par"}
+{"t": 1.3799, "text": " exemple) : `let first"}
+{"t": 1.4199, "text": " = v[0].clone();"}
+{"t": 1.46, "text": "`\n- **S"}
+{"t": 1.5001, "text": "ans copie** : utilise"}
+{"t": 1.5422, "text": " la référence avant de"}
+{"t": 1.5809, "text": " modifier le vecteur"}
+{"t": 1.6206, "text": " :\n\n```rust\nlet first"}
+{"t": 1.6629, "text": " = &v[0];\nprintln"}
+{"t": 1.7015, "text": "!(\"{first}\");\nv"}
+{"t": 1.7403, "text": ".push(4);\n```"}
+{"t": 1.7802, "text": "\n\n**Vérification** : l"}
+{"t": 1.8203, "text": "ance `cargo check`"}
+{"t": 1.8611, "text": ". L'erreur E"}
+{"t": 1.9013, "text": "0502 doit dis"}
+{"t": 1.9436, "text": "paraître."}

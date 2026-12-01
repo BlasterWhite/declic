@@ -1,0 +1,52 @@
+# Compile Déclic, lance les tests et construit le RPM.
+# GTK 4.18 et libadwaita 1.7 sont nécessaires : le job tourne dans un conteneur Fedora 44
+# (Ubuntu n'a pas ces versions).
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: registry.fedoraproject.org/fedora:44
+    env:
+      # Le runner a plus de mémoire que la machine de dev (.cargo/config.toml limite à 2).
+      CARGO_BUILD_JOBS: 4
+      CARGO_TERM_COLOR: always
+    steps:
+      - name: Dépendances
+        run: |
+          dnf -y install git tar gcc cargo rust \
+            gtk4-devel libadwaita-devel gtksourceview5-devel sqlite-devel \
+            rpm-build desktop-file-utils
+          rustc --version
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: fedora44-cargo-${{ hashFiles('Cargo.lock') }}
+          restore-keys: fedora44-cargo-
+
+      - name: Compilation
+        run: cargo build --release -p declic --locked
+
+      - name: Tests
+        run: cargo test --release -p declic --locked
+
+      - name: Paquet RPM
+        run: scripts/rpm.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: declic-fedora44
+          path: |
+            target/release/declic
+            target/rpm/RPMS/**/*.rpm

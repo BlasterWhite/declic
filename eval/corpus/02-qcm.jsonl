@@ -1,0 +1,23 @@
+{"t": 0.0, "text": "**"}
+{"t": 0.2353, "text": "B. Réseau**"}
+{"t": 0.2359, "text": "\n\nLe routage IP rel"}
+{"t": 0.2366, "text": "ève de la couche 3 "}
+{"t": 0.2369, "text": "(réseau) : elle"}
+{"t": 0.2374, "text": " gère l'adressage log"}
+{"t": 0.2538, "text": "ique (IP) et le cho"}
+{"t": 0.2943, "text": "ix du chemin des paqu"}
+{"t": 0.3328, "text": "ets entre ré"}
+{"t": 0.372, "text": "seaux, not"}
+{"t": 0.4141, "text": "amment via les routeurs"}
+{"t": 0.4584, "text": ". La liaison de données ("}
+{"t": 0.508, "text": "couche 2) trans"}
+{"t": 0.5335, "text": "m"}
+{"t": 0.5769, "text": "et des trames s"}
+{"t": 0.615, "text": "ur un même"}
+{"t": 0.6587, "text": " lien avec les adresses"}
+{"t": 0.696, "text": " MAC. La couche trans"}
+{"t": 0.7334, "text": "port (4"}
+{"t": 0.7727, "text": ", T"}
+{"t": 0.8124, "text": "CP/UDP) ass"}
+{"t": 0.8517, "text": "ure la communication de bout en"}
+{"t": 0.8926, "text": " bout entre applications."}

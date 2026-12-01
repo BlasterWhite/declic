@@ -1,0 +1,110 @@
+{"t": 0.0, "text": "|"}
+{"t": 0.2468, "text": " Critère |"}
+{"t": 0.2474, "text": " TCP |"}
+{"t": 0.248, "text": " UDP |\n|---|"}
+{"t": 0.2485, "text": "---|---|\n| **"}
+{"t": 0.2491, "text": "Connexion** | Orien"}
+{"t": 0.2643, "text": "té connexion ("}
+{"t": 0.2964, "text": "établ"}
+{"t": 0.3425, "text": "issement en 3 temps"}
+{"t": 0.3805, "text": " : SYN, SYN"}
+{"t": 0.4196, "text": "-ACK, ACK"}
+{"t": 0.4615, "text": ") | Sans connexion"}
+{"t": 0.4995, "text": " |\n| **Fiab"}
+{"t": 0.5426, "text": "ilité** | Fiable"}
+{"t": 0.579, "text": " : accusés de réception,"}
+{"t": 0.623, "text": " retransmission des segments per"}
+{"t": 0.6611, "text": "dus, somme de contr"}
+{"t": 0.7101, "text": "ôle | Non fiable"}
+{"t": 0.74, "text": " : "}
+{"t": 0.7788, "text": "ni accusé de réception "}
+{"t": 0.8212, "text": "ni retransmission. La som"}
+{"t": 0.8591, "text": "me de contrôle détec"}
+{"t": 0.9061, "text": "te les"}
+{"t": 0.9386, "text": " erreurs (facultative"}
+{"t": 0.9782, "text": " en IPv4, oblig"}
+{"t": 1.0204, "text": "atoire en général"}
+{"t": 1.0581, "text": " en IPv6) |"}
+{"t": 1.1058, "text": "\n| **Ordre** |"}
+{"t": 1.1377, "text": " Garanti grâce a"}
+{"t": 1.1795, "text": "ux numéros de séquence"}
+{"t": 1.2194, "text": " | Non garanti : les"}
+{"t": 1.2578, "text": " datagrammes peuv"}
+{"t": 1.2998, "text": "ent arriver dans le dés"}
+{"t": 1.3394, "text": "ordre "}
+{"t": 1.3794, "text": "ou être dupliqués |"}
+{"t": 1.4225, "text": "\n| **Contrôle"}
+{"t": 1.4592, "text": " de flux et de congestion"}
+{"t": 1.4985, "text": "** | Oui (fen"}
+{"t": 1.5396, "text": "être gl"}
+{"t": 1.5856, "text": "issante, dém"}
+{"t": 1.6201, "text": "arrage lent, et"}
+{"t": 1.6611, "text": "c.) | Non,"}
+{"t": 1.7011, "text": " à g"}
+{"t": 1.7397, "text": "érer par l'application si n"}
+{"t": 1.7785, "text": "écessaire |\n| **"}
+{"t": 1.8198, "text": "Format des données** | Fl"}
+{"t": 1.8677, "text": "ux d'octets, sans"}
+{"t": 1.9027, "text": " fr"}
+{"t": 1.9405, "text": "ontières de messages | Dat"}
+{"t": 1.9812, "text": "agrammes,"}
+{"t": 2.0194, "text": " frontières de messages pré"}
+{"t": 2.0623, "text": "servées |\n| **En-"}
+{"t": 2.1012, "text": "tête** | 20 à"}
+{"t": 2.1406, "text": " 60 octets | 8"}
+{"t": 2.1799, "text": " octets ("}
+{"t": 2.2194, "text": "port"}
+{"t": 2.2648, "text": " source, port destination, longue"}
+{"t": 2.3033, "text": "ur, somme de contrô"}
+{"t": 2.3385, "text": "le) |\n| **Di"}
+{"t": 2.3783, "text": "ffusion** |"}
+{"t": 2.4198, "text": " Point à point uniquement |"}
+{"t": 2.4596, "text": " Un"}
+{"t": 2.5005, "text": "icast, multicast et bro"}
+{"t": 2.546, "text": "adcast ("}
+{"t": 2.6218, "text": "ce dernier en IPv"}
+{"t": 2.6625, "text": "4) |\n| **Sur"}
+{"t": 2.7035, "text": "coût et latence** |"}
+{"t": 2.7392, "text": " Plus élevés."}
+{"t": 2.78, "text": " Une perte b"}
+{"t": 2.8193, "text": "loque la"}
+{"t": 2.8583, "text": " livraison des données"}
+{"t": 2.8997, "text": " suivantes (*head-"}
+{"t": 2.9489, "text": "of-line blocking*)"}
+{"t": 2.9931, "text": " | Faibles |\n|"}
+{"t": 3.0261, "text": " **Usages typiques**"}
+{"t": 3.0666, "text": " | Web (HTTP"}
+{"t": 3.0984, "text": "/1.1 "}
+{"t": 3.1395, "text": "et HTTP/2),"}
+{"t": 3.1819, "text": " e-mail (SMT"}
+{"t": 3.2207, "text": "P, IMAP),"}
+{"t": 3.2602, "text": " S"}
+{"t": 3.2979, "text": "SH, transfert de f"}
+{"t": 3.3409, "text": "ichiers ("}
+{"t": 3.3809, "text": "FTP) | DNS"}
+{"t": 3.4198, "text": ", DHCP, Vo"}
+{"t": 3.4587, "text": "IP, streaming en"}
+{"t": 3.4999, "text": " direct, jeux en "}
+{"t": 3.5397, "text": "ligne, QUIC ("}
+{"t": 3.5796, "text": "HTTP/3) |"}
+{"t": 3.6187, "text": "\n\n**En b"}
+{"t": 3.6603, "text": "ref :** TCP privil"}
+{"t": 3.6995, "text": "égie l'intégrité"}
+{"t": 3.739, "text": " et l'ordre des données"}
+{"t": 3.7793, "text": ", t"}
+{"t": 3.8197, "text": "andis qu'UDP"}
+{"t": 3.8592, "text": " privilégie la fa"}
+{"t": 3.8986, "text": "ible latence et la simplic"}
+{"t": 3.9385, "text": "ité."}
+{"t": 3.9806, "text": " Un protocole b"}
+{"t": 4.0211, "text": "âti sur UDP pe"}
+{"t": 4.063, "text": "ut ajouter s"}
+{"t": 4.0976, "text": "a propre fiabilité"}
+{"t": 4.14, "text": ", comme le fait QU"}
+{"t": 4.1792, "text": "IC."}
+{"t": 4.2187, "text": " DNS utilise auss"}
+{"t": 4.2618, "text": "i TCP,"}
+{"t": 4.3078, "text": " notamment pour les répon"}
+{"t": 4.3431, "text": "ses trop volumineuses"}
+{"t": 4.3804, "text": " et les transferts de zone"}
+{"t": 4.4196, "text": "."}
