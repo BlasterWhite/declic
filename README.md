@@ -2,6 +2,10 @@
   <img src="design-system/logos/declic-wordmark.svg" alt="Déclic" height="72">
 </p>
 
+<p align="center">
+  <a href="https://github.com/BlasterWhite/declic/actions/workflows/build.yml"><img src="https://github.com/BlasterWhite/declic/actions/workflows/build.yml/badge.svg" alt="Build"></a>
+</p>
+
 <p align="center"><b>Capture d'écran → Claude, en deux gestes.</b><br>
 Un lanceur clavier pour GNOME : tu captures une zone, tu appuies sur <kbd>Super</kbd>+<kbd>C</kbd>, Claude répond.</p>
 
