@@ -69,7 +69,7 @@ jobs:
             exit 1
           fi
           mkdir dist
-          cp target/release/declic "dist/declic-$version-x86_64-linux"
+          strip -o "dist/declic-$version-x86_64-linux" target/release/declic
           cp target/rpm/RPMS/x86_64/*.rpm dist/
           (cd dist && sha256sum * > SHA256SUMS)
           gh release upload "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --clobber
