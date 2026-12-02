@@ -19,6 +19,7 @@ cargo test -p declic stream_json           # tests of one module
 cargo test -p declic -- closed_fence       # a single test
 scripts/install.sh [--autostart|--uninstall]   # release build → ~/.local/bin/declic + .desktop + icons
 scripts/rpm.sh                             # RPM in target/rpm/RPMS (reuses target/; --nodeps because Rust comes from rustup)
+gh release create vX.Y.Z --target main --title "Déclic X.Y.Z" --notes-file notes.md   # release: bump the version in declic/Cargo.toml and packaging/declic.spec first; CI (.github/workflows/build.yml, Fedora 44 container) attaches the RPM, the stripped binary and SHA256SUMS, and fails if the tag doesn't match the Cargo version
 
 declic daemon            # resident process (one per session, GtkApplication on D-Bus)
 declic toggle | show     # open the menu; starts the daemon if it isn't running
