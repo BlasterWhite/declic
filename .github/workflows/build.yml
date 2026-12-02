@@ -1,12 +1,19 @@
 # Compile Déclic, lance les tests et construit le RPM.
+# Quand une release est publiée sur GitHub, joint le RPM et le binaire à la release.
 # GTK 4.18 et libadwaita 1.7 sont nécessaires : le job tourne dans un conteneur Fedora 44
 # (Ubuntu n'a pas ces versions).
 name: Build
 
 on:
   push:
+    branches: ['**']   # les tags passent par la release
   pull_request:
   workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -21,7 +28,7 @@ jobs:
         run: |
           dnf -y install git tar gcc cargo rust \
             gtk4-devel libadwaita-devel gtksourceview5-devel sqlite-devel \
-            rpm-build desktop-file-utils
+            rpm-build desktop-file-utils gh
           rustc --version
 
       - uses: actions/checkout@v7
@@ -50,3 +57,19 @@ jobs:
           path: |
             target/release/declic
             target/rpm/RPMS/**/*.rpm
+
+      - name: Fichiers de la release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' declic/Cargo.toml)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "Le tag $GITHUB_REF_NAME ne correspond pas à la version $version de declic/Cargo.toml"
+            exit 1
+          fi
+          mkdir dist
+          cp target/release/declic "dist/declic-$version-x86_64-linux"
+          cp target/rpm/RPMS/x86_64/*.rpm dist/
+          (cd dist && sha256sum * > SHA256SUMS)
+          gh release upload "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --clobber

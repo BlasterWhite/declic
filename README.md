@@ -41,7 +41,13 @@ sudo dnf install gtk4-devel libadwaita-devel gtksourceview5-devel sqlite-devel w
 
 ## Installation
 
-**Pour l'utilisateur courant** (binaire dans `~/.local/bin`) :
+**Depuis une release** (Fedora 44, x86_64) : télécharge le RPM sur la [page des releases](https://github.com/BlasterWhite/declic/releases), puis :
+
+```bash
+sudo dnf install ./declic-*.rpm
+```
+
+**Depuis les sources, pour l'utilisateur courant** (binaire dans `~/.local/bin`) :
 
 ```bash
 scripts/install.sh               # compile et installe
